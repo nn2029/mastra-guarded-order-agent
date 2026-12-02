@@ -2,7 +2,7 @@
 
 A Mastra agent that takes food orders over chat, where **code, not the model, decides** who gets served, whose data a tool can read, and what counts as a valid order.
 
-It is a small, self-contained version of a pattern I used in a WhatsApp ordering assistant for a food business in Abuja. Many messages to the business number were not real orders, so the owner needed only complete orders to reach her. Access, scoping and order validity are enforced in code, and the model only handles the conversation.
+It is a small, self-contained version of a pattern I used in a WhatsApp ordering assistant for a food business in Nigeria. Many messages to the business number were not real orders, so the owner needed only complete orders to reach her. Access, scoping and order validity are enforced in code, and the model only handles the conversation.
 
 ## What the code guarantees, whatever the model does
 
