@@ -9,6 +9,8 @@ export type ChannelContext = {
   messageId: string
 }
 
+type ContextLike = { get(key: string): unknown } | undefined
+
 export function channelContext(customerId: string, messageId: string) {
   const ctx = new RequestContext<ChannelContext>()
   ctx.set('customerId', customerId)
@@ -16,11 +18,14 @@ export function channelContext(customerId: string, messageId: string) {
   return ctx
 }
 
-/** Reads the verified customer id. Throws rather than guessing when it is missing. */
-export function requireCustomerId(ctx: { get(key: string): unknown } | undefined): string {
-  const id = ctx?.get('customerId')
-  if (typeof id !== 'string' || id.length === 0) {
-    throw new Error('No verified customer on this request.')
-  }
-  return id
+function requireValue(ctx: ContextLike, key: keyof ChannelContext, error: string): string {
+  const value = ctx?.get(key)
+  if (typeof value !== 'string' || value.length === 0) throw new Error(error)
+  return value
 }
+
+/** Reads the verified customer id. Throws rather than guessing when it is missing. */
+export const requireCustomerId = (ctx: ContextLike) => requireValue(ctx, 'customerId', 'No verified customer on this request.')
+
+/** Reads the verified inbound message id. Quotes and orders are tied to it, so it is never optional. */
+export const requireMessageId = (ctx: ContextLike) => requireValue(ctx, 'messageId', 'No verified message id on this request.')

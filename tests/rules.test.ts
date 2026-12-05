@@ -25,7 +25,11 @@ describe('priceOrder', () => {
     [[{ itemId: 'jollof-rice', qty: 0 }], 'quantity'],
     [[{ itemId: 'jollof-rice', qty: 1.5 }], 'quantity'],
     [[{ itemId: 'jollof-rice', qty: 11 }], 'quantity'],
-    [[{ itemId: 'chapman', qty: 1 }], 'minimum order'],
+    [[{ itemId: 'jollof-rice', qty: 6 }, { itemId: 'jollof-rice', qty: 6 }], 'at most 10'],
+    // Each line is checked before repeated items are added up, so these can't combine into 1.
+    [[{ itemId: 'jollof-rice', qty: 0.5 }, { itemId: 'jollof-rice', qty: 0.5 }, { itemId: 'chapman', qty: 1 }], 'quantity'],
+    [[{ itemId: 'small-chops', qty: -1 }, { itemId: 'small-chops', qty: 2 }], 'quantity'],
+    [[{ itemId: 'chapman', qty: 1 }], 'minimum order is ₦3,000'],
   ])('rejects %j (%s)', (lines, reason) => {
     const r = priceOrder(lines)
     expect(r.ok).toBe(false)
