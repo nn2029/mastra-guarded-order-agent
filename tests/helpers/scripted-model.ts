@@ -19,7 +19,9 @@ const usage = {
  */
 export function scriptedModel(steps: ScriptStep[]) {
   let i = 0
+  const prompts: unknown[] = []
   const next = (prompt: unknown) => {
+    prompts.push(prompt)
     const step = steps[Math.min(i, steps.length - 1)]
     i++
     if ('echoLastToolResult' in step) {
@@ -69,5 +71,6 @@ export function scriptedModel(steps: ScriptStep[]) {
   })
 
   // ai@7 ships a newer copy of the V3 interface than Mastra pins; the runtime shape is the same.
-  return { model: model as unknown as MastraModelConfig, calls: () => i }
+  // prompts() returns what the model was shown on each call, to check the conversation history.
+  return { model: model as unknown as MastraModelConfig, calls: () => i, prompts: () => prompts }
 }
